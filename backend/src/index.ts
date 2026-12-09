@@ -14,7 +14,8 @@ const bodyParser = require('body-parser');
 import createApolloServer from './graphql/createApolloServer';
 import { CORS_CONFIG } from './lib/config';
 
-const createHandler = (event: any, context: any, callback: any) => {
+// Async handler: the Node.js 24 Lambda runtime rejects callback-style handlers.
+const createHandler = async (event: any, context: any) => {
 
     const apolloServer = createApolloServer();
 
@@ -59,8 +60,8 @@ const createHandler = (event: any, context: any, callback: any) => {
     if (!event.requestContext || event === '') {
         event.requestContext = context;
     }
-    return handler(event, context, callback);
-    
+    // Apollo's handler resolves with the response; its callback argument is unused.
+    return handler(event, context, () => undefined);
 }
 
 export const handler = createHandler;
