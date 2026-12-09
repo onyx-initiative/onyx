@@ -6,7 +6,7 @@ service: apollo-lambda
 useDotenv: true
 provider:
   name: aws
-  runtime: nodejs22.x
+  runtime: nodejs24.x
   region: ca-central-1
   environment:
     DB_USER: ${self:custom.DB_USER}

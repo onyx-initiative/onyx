@@ -125,7 +125,7 @@ Required:
 
 ### Deployment Configuration
 - **serverless.yaml**: Uses `serverless-plugin-typescript`, `serverless-dotenv-plugin`
-- **Runtime**: Node.js 16.x on AWS Lambda
+- **Runtime**: Node.js 24.x on AWS Lambda
 - **Region**: ca-central-1 (Canada Central)
 - **GraphQL Endpoints**: `/graphql` (both GET and POST with CORS enabled)
 

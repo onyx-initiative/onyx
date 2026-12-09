@@ -74,7 +74,7 @@ The three deployable pieces (backend, frontend, microservices) are independent. 
 | Backend framework | Apollo Server 3 (`apollo-server-lambda`) wrapped in Express | Express is only used to attach CORS, Helmet, and a couple of health endpoints. |
 | Database | PostgreSQL (AWS RDS) with `pg_trgm` extension | Accessed through a `pg` Pool with `max: 1` (Lambda-friendly). |
 | Email | Resend (backend invites), SendGrid (frontend weekly cron), React Email (templates) | Two email providers exist; Resend is the newer one. |
-| Infra | Serverless Framework v4, AWS Lambda (Node 22), API Gateway, VPC in `ca-central-1` | esbuild bundling configured in `serverless.yaml`. |
+| Infra | Serverless Framework v4, AWS Lambda (Node 24), API Gateway, VPC in `ca-central-1` | esbuild bundling configured in `serverless.yaml`. |
 | Scraper | Python, Docker | See `microservices/build.md`. |
 | Analytics | Vercel Analytics, Chart.js, Google Charts | Vercel Analytics is injected in `_app.tsx`. |
 | Testing | Jest + ts-jest (backend integration tests only) | Requires a real database connection. |
@@ -216,7 +216,7 @@ npm run deploy         # serverless deploy
 
 What this does:
 
-- Serverless Framework v4 reads `serverless.yaml`, bundles with esbuild, and uploads the `graphql` function to Lambda (Node 22, `ca-central-1`).
+- Serverless Framework v4 reads `serverless.yaml`, bundles with esbuild, and uploads the `graphql` function to Lambda (Node 24, `ca-central-1`).
 - Environment variables are pulled from `backend/.env` via `useDotenv: true` and baked into the Lambda config.
 - The VPC, subnet group, and gateway attachment in `backend/resources/` are created or updated as CloudFormation resources. `resources/` is gitignored, so you will need those three YAML files from a maintainer before your first deploy.
 - API Gateway exposes `GET` and `POST /graphql` with CORS. The stage is `dev` by default, which is why the production URL contains `/dev/graphql`.
